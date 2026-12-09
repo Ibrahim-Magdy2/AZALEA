@@ -179,6 +179,8 @@ function readStorage(key, fallback) {
   }
 }
 
+const getProduct = id => products.find(product => product.id === id);
+
 const state = {
   lang: localStorage.getItem('azalea-lang') || 'ar',
   theme: localStorage.getItem('azalea-theme') || 'light',
@@ -204,7 +206,6 @@ const t = (ar, en) => state.lang === 'ar' ? ar : en;
 const escapeHTML = value => String(value == null ? '' : value).replace(/[&<>'"]/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
 }[char]));
-const getProduct = id => products.find(product => product.id === id);
 const localized = value => value && value[state.lang] ? value[state.lang] : '';
 const allLanguages = value => value && typeof value === 'object'
   ? Object.values(value).filter(part => typeof part === 'string').join(' ')

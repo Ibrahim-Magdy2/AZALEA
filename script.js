@@ -40,7 +40,7 @@ const products = [
       ASSETS.bridalHoop,
       ASSETS.keepsake
     ],
-    price: null,
+      price: null,
     featured: true,
     isNew: true,
     description: { ar: 'قطعة تذكارية مخصصة لمناسبة الزفاف. يمكن طلب تطريز اسم أو تاريخ؛ تُؤكَّد تفاصيل التصميم والتوفر قبل التنفيذ.', en: 'A keepsake request for a wedding occasion. Name or date embroidery may be requested; design details and availability are confirmed before making.' },
@@ -183,6 +183,7 @@ const state = {
   lang: localStorage.getItem('azalea-lang') || 'ar',
   theme: localStorage.getItem('azalea-theme') || 'light',
   favorites: readStorage('azalea-favorites', []),
+  cart: readStorage('azalea-cart', []),
   filter: 'all',
   occasion: '',
   subcategory: '',
@@ -193,6 +194,8 @@ const state = {
   ribbonsPaused: false
 };
 if (!Array.isArray(state.favorites)) state.favorites = [];
+if (!Array.isArray(state.cart)) state.cart = [];
+state.cart = state.cart.filter(item => item && getProduct(item.id));
 if (state.lang !== 'en' && state.lang !== 'ar') state.lang = 'ar';
 if (state.theme !== 'dark' && state.theme !== 'light') state.theme = 'light';
 
@@ -263,6 +266,12 @@ function applyLocale() {
   $('[data-motion-toggle]').attr('aria-pressed', String(state.ribbonsPaused)).text(state.ribbonsPaused ? '▶' : 'Ⅱ');
   $('.desktop-nav, .mobile-menu nav').attr('aria-label', t('التنقل الرئيسي', 'Main navigation'));
   $('.favorite-count').text(state.favorites.length);
+  $('.cart-count').text(state.cart.reduce((sum, item) => sum + Number(item.qty || 1), 0));
+  $('.cart-toggle').attr('aria-label', t('فتح سلة التسوق', 'Open shopping cart'));
+  $('.cart-close').attr('aria-label', t('إغلاق سلة التسوق', 'Close shopping cart'));
+  $('.cart-head strong').text(t('سلة التسوق', 'Shopping cart'));
+  $('.cart-footer p').text(t('السلة تساعدك على تجهيز الطلب فقط. السعر والتوفر والتغليف يتم تأكيدهما عبر واتساب.', 'The cart prepares an inquiry only. Price, availability and packaging are confirmed on WhatsApp.'));
+  $('.cart-whatsapp').text(t('إرسال السلة عبر واتساب', 'Send cart via WhatsApp'));
   $('[data-i18n-ar][data-i18n-en]').each(function () {
     $(this).text(state.lang === 'ar' ? $(this).data('i18n-ar') : $(this).data('i18n-en'));
   });
@@ -490,6 +499,7 @@ function productCard(product) {
     </div>
     <div class="product-info"><h3><a href="#/product/${encodeURIComponent(product.id)}">${escapeHTML(localized(product.name))}</a></h3>
       <div class="product-meta"><span>${price(product)}</span><a href="#/product/${encodeURIComponent(product.id)}">${t('التفاصيل', 'Details')} →</a></div>
+      <div class="product-card-actions"><button class="btn btn-secondary" type="button" data-add-cart="${escapeHTML(product.id)}">${t('أضيفي للسلة', 'Add to cart')}</button></div>
     </div>
   </article>`;
 }
@@ -629,7 +639,7 @@ function productPage(id) {
       ${fields.length ? `<div class="detail-options">${fields.join('')}</div>` : ''}
       <p class="availability-note">${t('الصورة إلهامية وليست توثيقاً للقطعة النهائية. تفاصيل اللون والتغليف والتنفيذ تُؤكَّد عند الاستفسار.', 'This image is illustrative and does not document the finished piece. Color, packaging and execution details are confirmed when you enquire.')}</p>
       <div class="detail-options"><label class="full">${t('ملاحظات إضافية', 'Additional notes')}<textarea id="detailNotes" rows="3" placeholder="${t('شاركينا فكرتك أو أي تفاصيل أخرى', 'Share your idea or any other details')}"></textarea></label></div>
-      <div class="detail-actions"><div class="qty-control"><button type="button" data-detail-qty="-1" aria-label="${t('تقليل الكمية', 'Decrease quantity')}">−</button><span id="detailQty">1</span><button type="button" data-detail-qty="1" aria-label="${t('زيادة الكمية', 'Increase quantity')}">+</button></div><button class="btn btn-primary" id="productWhatsApp" type="button">${t('استفسري عبر واتساب', 'Enquire on WhatsApp')}</button></div>
+      <div class="detail-actions"><div class="qty-control"><button type="button" data-detail-qty="-1" aria-label="${t('تقليل الكمية', 'Decrease quantity')}">−</button><span id="detailQty">1</span><button type="button" data-detail-qty="1" aria-label="${t('زيادة الكمية', 'Increase quantity')}">+</button></div><button class="btn btn-secondary detail-add-cart" id="detailAddCart" type="button">${t('أضيفي للسلة', 'Add to cart')}</button><button class="btn btn-primary" id="productWhatsApp" type="button">${t('استفسري عبر واتساب', 'Enquire on WhatsApp')}</button></div>
       <p class="order-disclaimer">${t('يفتح واتساب برسالة جاهزة للمراجعة. لا يتم تأكيد الطلب أو حفظه على الموقع.', 'Opens WhatsApp with a prepared message for review. The website does not confirm or save your order.')}</p>
     </div></section>
     <section class="section"><div class="section-heading"><div><span class="eyebrow">${t('قد يعجبك أيضاً', 'YOU MAY ALSO LIKE')}</span><h2 class="section-title">${t('قطع ذات صلة', 'Related pieces')}</h2></div></div><div class="product-grid">${related.map(productCard).join('')}</div></section></div>`;
@@ -831,6 +841,82 @@ function selectedOrderLines(product, quantity) {
   return lines;
 }
 
+function saveCart() {
+  localStorage.setItem('azalea-cart', JSON.stringify(state.cart));
+  applyLocale();
+  renderCart();
+}
+
+function cartOptionsSignature(options) {
+  return JSON.stringify(options || {});
+}
+
+function addToCart(product, quantity, options) {
+  if (!product) return;
+  const qty = Math.min(99, Math.max(1, Number(quantity) || 1));
+  const cleanOptions = options || {};
+  const signature = cartOptionsSignature(cleanOptions);
+  const existing = state.cart.find(item => item.id === product.id && cartOptionsSignature(item.options) === signature);
+  if (existing) existing.qty = Math.min(99, (Number(existing.qty) || 1) + qty);
+  else state.cart.push({ id: product.id, qty, options: cleanOptions });
+  saveCart();
+  openCart();
+  showToast(t('أُضيفت القطعة إلى السلة', 'Added to your cart'));
+}
+
+function cartSelectedOptions() {
+  const options = {};
+  [['#detailName', t('الاسم', 'Name')], ['#detailInitials', t('الأحرف الأولى', 'Initials')], ['#detailDate', t('التاريخ أو النص', 'Date or text')], ['#detailThread', t('لون الخيط', 'Thread color')], ['#detailStyle', t('النمط', 'Style')], ['#detailColor', t('اللون', 'Color')], ['#detailSize', t('المقاس', 'Size')]].forEach(([selector, label]) => {
+    const value = $(selector).val();
+    if (value) options[label] = value;
+  });
+  if ($('#detailGift').length) options[t('تغليف هدية', 'Gift packaging')] = $('#detailGift').is(':checked') ? t('مطلوب', 'Requested') : t('غير مطلوب', 'Not requested');
+  const notes = $('#detailNotes').val();
+  if (notes) options[t('ملاحظات', 'Notes')] = notes;
+  return options;
+}
+
+function openCart() {
+  $('.cart-drawer').addClass('open').attr('aria-hidden', 'false');
+  $('.cart-backdrop').addClass('open').attr('aria-hidden', 'false');
+  document.body.classList.add('cart-open');
+}
+
+function closeCart() {
+  $('.cart-drawer').removeClass('open').attr('aria-hidden', 'true');
+  $('.cart-backdrop').removeClass('open').attr('aria-hidden', 'true');
+  document.body.classList.remove('cart-open');
+}
+
+function renderCart() {
+  const count = state.cart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
+  $('.cart-count').text(count);
+  if (!state.cart.length) {
+    $('.cart-items').html(`<div class="cart-empty"><h3>${t('السلة فارغة', 'Your cart is empty')}</h3><p>${t('اختاري قطعة وأضيفيها هنا للتجهيز.', 'Choose a piece and add it here for preparation.')}</p></div>`);
+    $('.cart-whatsapp').prop('disabled', true);
+    return;
+  }
+  $('.cart-whatsapp').prop('disabled', false);
+  $('.cart-items').html(state.cart.map((item, index) => {
+    const product = getProduct(item.id);
+    if (!product) return '';
+    const optionText = Object.entries(item.options || {}).map(([key, value]) => `${escapeHTML(key)}: ${escapeHTML(value)}`).join('<br>');
+    return `<article class="cart-item" data-cart-index="${index}"><img src="${escapeHTML(product.image)}" alt="${escapeHTML(localized(product.name))}"><div><h4>${escapeHTML(localized(product.name))}</h4><small>${escapeHTML(price(product))}</small>${optionText ? `<small>${optionText}</small>` : ''}<div class="cart-qty"><button type="button" data-cart-qty="-1" aria-label="${t('تقليل الكمية', 'Decrease quantity')}">−</button><span>${Number(item.qty) || 1}</span><button type="button" data-cart-qty="1" aria-label="${t('زيادة الكمية', 'Increase quantity')}">+</button></div></div><button class="cart-remove" type="button" data-cart-remove aria-label="${t('إزالة القطعة', 'Remove piece')}">×</button></article>`;
+  }).join(''));
+}
+
+function cartWhatsAppLines() {
+  const lines = [`*${AZALEA.name} — ${t('سلة طلب', 'Cart request')}*`];
+  state.cart.forEach((item, index) => {
+    const product = getProduct(item.id);
+    if (!product) return;
+    lines.push('', `${index + 1}. ${localized(product.name)} — ${t('الكمية', 'Quantity')}: ${item.qty}`);
+    Object.entries(item.options || {}).forEach(([key, value]) => lines.push(`${key}: ${value}`));
+  });
+  lines.push('', t('يرجى تأكيد السعر والتوفر والتفاصيل النهائية.', 'Please confirm price, availability and final details.'));
+  return lines;
+}
+
 function updateProductWhatsApp() {
   const id = decodeURIComponent((location.hash.split('?')[0].split('/')[2]) || '');
   const product = getProduct(id);
@@ -1018,6 +1104,14 @@ function bindDynamic() {
     renderCatalogResults();
   });
   bindFavoriteButtons();
+  $('[data-add-cart]').off('click').on('click', function () {
+    const product = getProduct($(this).data('add-cart'));
+    addToCart(product, 1, {});
+  });
+  $('#detailAddCart').off('click').on('click', function () {
+    const id = decodeURIComponent((location.hash.split('?')[0].split('/')[2]) || '');
+    addToCart(getProduct(id), Number($('#detailQty').text()) || 1, cartSelectedOptions());
+  });
   $('.thumbs button').off('click').on('click', function () {
     $('.thumbs button').removeClass('active');
     $(this).addClass('active');
@@ -1063,6 +1157,24 @@ $('.theme-toggle').on('click', function () {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
   localStorage.setItem('azalea-theme', state.theme);
   applyLocale();
+});
+$('.cart-toggle').on('click', openCart);
+$('.cart-close, .cart-backdrop').on('click', closeCart);
+$(document).on('click', '[data-cart-remove]', function () {
+  const index = Number($(this).closest('.cart-item').data('cart-index'));
+  state.cart.splice(index, 1);
+  saveCart();
+});
+$(document).on('click', '[data-cart-qty]', function () {
+  const item = $(this).closest('.cart-item');
+  const index = Number(item.data('cart-index'));
+  const change = Number($(this).data('cart-qty'));
+  state.cart[index].qty = Math.min(99, Math.max(1, (Number(state.cart[index].qty) || 1) + change));
+  saveCart();
+});
+$('.cart-whatsapp').on('click', function () {
+  if (!state.cart.length) return;
+  openWhatsApp(cartWhatsAppLines());
 });
 $('#siteSearchInput').on('input', function () {
   renderSiteSearch($(this).val());
@@ -1193,10 +1305,12 @@ $(document).on('keydown', function (event) {
     $('.search-toggle').attr('aria-expanded', 'false');
     $('.assistant').removeClass('open minimized').attr('aria-hidden', 'true');
     $('.assistant-reopen').addClass('show').attr('aria-expanded', 'false');
+    closeCart();
   }
 });
 $(window).on('hashchange', renderRoute);
 $(window).on('scroll', revealElements);
 $('#year').text(new Date().getFullYear());
 applyLocale();
+renderCart();
 renderRoute();

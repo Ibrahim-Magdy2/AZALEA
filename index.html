@@ -50,6 +50,7 @@
         <div class="header-actions">
           <button class="icon-btn search-toggle" type="button" aria-label="فتح البحث" aria-expanded="false">⌕</button>
           <button class="icon-btn" data-action="favorites" aria-label="المفضلة">♡ <span class="favorite-count">0</span></button>
+          <button class="icon-btn cart-toggle" aria-label="سلة التسوق">🛒 <span class="cart-count">0</span></button>
           <button class="icon-btn language-toggle" data-lang-toggle aria-label="التبديل إلى الإنجليزية"><span>EN</span></button>
           <button class="icon-btn theme-toggle" data-theme-toggle aria-label="تفعيل الوضع الداكن">☼</button>
         </div>
@@ -70,6 +71,19 @@
     </div>
 
     <main id="mainContent"></main>
+
+    <aside class="cart-drawer" aria-hidden="true" aria-label="سلة التسوق">
+      <div class="cart-head">
+        <div><small>أزاليا</small><strong>سلة التسوق</strong></div>
+        <button class="cart-close" aria-label="إغلاق السلة">×</button>
+      </div>
+      <div class="cart-items"></div>
+      <div class="cart-footer">
+        <button class="btn btn-primary cart-whatsapp">إرسال السلة عبر واتساب</button>
+        <p>السلة تساعدك على تجهيز الطلب فقط. السعر والتوفر والتغليف يتم تأكيدهما عبر واتساب.</p>
+      </div>
+    </aside>
+    <div class="cart-backdrop" aria-hidden="true"></div>
 
     <footer class="site-footer">
       <div class="footer-brand"><img class="footer-logo" src="AZALEA%20LOGO/AZALEA.SVG.png" alt="AZALEA — NORHAN MAGDI"></div>

@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أزاليا — نورهان مجدي | تطريز يدوي فاخر</title>
+  <meta name="description" content="أزاليا — نورهان مجدي تصمم قطع تطريز يدوي وشبكات مناسبات هادئة وفاخرة بتفاصيل شخصية أنيقة.">
+  <meta name="theme-color" content="#68152f">
+  <link rel="icon" type="image/png" href="AZALEA%20LOGO/AZALEA.SVG.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Caveat:wght@400;500;600&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=azalea-13">
+  <script src="jquery-3.7.1.min.js"></script>
+</head>
+<body class="theme-light">
+  <div id="app">
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span></button>
+        <a class="brand" href="#/" aria-label="AZALEA Norhan Magdi">
+          <img class="brand-logo" src="AZALEA%20LOGO/AZALEA.SVG.png" alt="AZALEA — NORHAN MAGDI">
+        </a>
+        <form class="header-search" id="siteSearchForm" role="search" autocomplete="off">
+          <label class="site-search-box">
+            <span class="site-search-icon" aria-hidden="true">⌕</span>
+            <input id="siteSearchInput" type="search" aria-label="البحث في الموقع" aria-controls="siteSearchResults" aria-expanded="false" placeholder="ابحثي عن قطعة أو مناسبة أو صفحة">
+            <kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>
+            <button class="site-search-clear" type="button" aria-label="مسح البحث" hidden>×</button>
+          </label>
+          <div class="site-search-results" id="siteSearchResults" role="listbox" aria-label="نتائج البحث" hidden></div>
+        </form>
+        <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+          <a href="#/" data-route="home" data-i18n-ar="الرئيسية" data-i18n-en="Home">الرئيسية</a>
+          <div class="nav-dropdown">
+            <a href="#/collections?category=all" data-route="collections" data-i18n-ar="المجموعات" data-i18n-en="Collections">المجموعات</a>
+            <div class="nav-dropdown-menu">
+              <span class="nav-dropdown-label" data-i18n-ar="اختاري حكاية" data-i18n-en="THE AZALEA COLLECTIONS">اختاري حكاية</span>
+              <a href="#/collections?category=wedding"><span data-i18n-ar="الزفاف والخطوبة" data-i18n-en="Weddings & engagements">الزفاف والخطوبة</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+              <a href="#/collections?category=personalized"><span data-i18n-ar="الأسماء والأحرف" data-i18n-en="Names & initials">الأسماء والأحرف</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+              <a href="#/collections?category=gifts"><span data-i18n-ar="هدايا مطرزة" data-i18n-en="Embroidered gifts">هدايا مطرزة</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <a href="#/custom" data-route="custom" data-i18n-ar="تطريز خاص" data-i18n-en="Custom embroidery">تطريز خاص</a>
+          <a href="#/occasions" data-route="occasions" data-i18n-ar="المناسبات والهدايا" data-i18n-en="Occasions & gifts">المناسبات والهدايا</a>
+          <a href="#/story" data-route="story" data-i18n-ar="قصتنا" data-i18n-en="Our story">قصتنا</a>
+          <a href="#/gallery" data-route="gallery" data-i18n-ar="المعرض" data-i18n-en="Gallery">المعرض</a>
+          <a href="#/contact" data-route="contact" data-i18n-ar="الطلب والتواصل" data-i18n-en="Contact & orders">الطلب والتواصل</a>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-btn search-toggle" type="button" aria-label="فتح البحث" aria-expanded="false">⌕</button>
+          <button class="icon-btn" data-action="favorites" aria-label="المفضلة">♡ <span class="favorite-count">0</span></button>
+          <button class="icon-btn language-toggle" data-lang-toggle aria-label="التبديل إلى الإنجليزية"><span>EN</span></button>
+          <button class="icon-btn theme-toggle" data-theme-toggle aria-label="تفعيل الوضع الداكن">☼</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" aria-hidden="true">
+      <div class="mobile-menu-head"><div class="mobile-menu-brand"><small>AZALEA — NORHAN MAGDI</small><strong data-i18n-ar="استكشفي أزاليا" data-i18n-en="The AZALEA edit">The AZALEA edit</strong></div><button class="mobile-close" aria-label="إغلاق">×</button></div>
+      <nav aria-label="التنقل الرئيسي">
+        <a href="#/"><span class="menu-index" aria-hidden="true">01</span><span data-i18n-ar="الرئيسية" data-i18n-en="Home">الرئيسية</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+        <a href="#/collections?category=all"><span class="menu-index" aria-hidden="true">02</span><span data-i18n-ar="المجموعات" data-i18n-en="Collections">المجموعات</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+        <a href="#/custom"><span class="menu-index" aria-hidden="true">03</span><span data-i18n-ar="تطريز خاص" data-i18n-en="Custom embroidery">تطريز خاص</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+        <a href="#/occasions"><span class="menu-index" aria-hidden="true">04</span><span data-i18n-ar="المناسبات والهدايا" data-i18n-en="Occasions & gifts">المناسبات والهدايا</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+        <a href="#/story"><span class="menu-index" aria-hidden="true">05</span><span data-i18n-ar="قصتنا" data-i18n-en="Our story">قصتنا</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+        <a href="#/gallery"><span class="menu-index" aria-hidden="true">06</span><span data-i18n-ar="المعرض" data-i18n-en="Gallery">المعرض</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+        <a href="#/contact"><span class="menu-index" aria-hidden="true">07</span><span data-i18n-ar="الطلب والتواصل" data-i18n-en="Contact & orders">الطلب والتواصل</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+
+    <main id="mainContent"></main>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><img class="footer-logo" src="AZALEA%20LOGO/AZALEA.SVG.png" alt="AZALEA — NORHAN MAGDI"></div>
+      <div class="footer-grid">
+        <div><h3 data-i18n-ar="أزاليا" data-i18n-en="AZALEA">أزاليا</h3><p data-i18n-ar="قطع شخصية وتطريز يدوي يُصممان بعناية للمناسبات التي تهمك." data-i18n-en="Personal pieces and hand embroidery, thoughtfully made for the moments that matter.">قطع شخصية وتطريز يدوي يُصممان بعناية للمناسبات التي تهمك.</p><a class="footer-instagram" href="https://www.instagram.com/azalea_norhanmagdi7/" target="_blank" rel="noopener noreferrer" aria-label="AZALEA on Instagram">Instagram ↗</a></div>
+        <div><h3 data-i18n-ar="استكشفي" data-i18n-en="Explore">استكشفي</h3><a href="#/collections?category=all" data-i18n-ar="المجموعات" data-i18n-en="Collections">المجموعات</a><a href="#/custom" data-i18n-ar="طلب تطريز خاص" data-i18n-en="Custom embroidery">طلب تطريز خاص</a><a href="#/story" data-i18n-ar="قصتنا" data-i18n-en="Our story">قصتنا</a></div>
+        <div><h3 data-i18n-ar="الطلب والتواصل" data-i18n-en="Orders & contact">الطلب والتواصل</h3><a href="#/contact" data-i18n-ar="جهّزي طلبك" data-i18n-en="Prepare a request">جهّزي طلبك</a><a href="#/occasions" data-i18n-ar="المناسبات والهدايا" data-i18n-en="Occasions & gifts">المناسبات والهدايا</a><button class="footer-wa" data-i18n-ar="تواصلي عبر واتساب" data-i18n-en="Contact on WhatsApp">تواصلي عبر واتساب</button></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> AZALEA — NORHAN MAGDI</span><span data-i18n-ar="تفاصيل مصممة بعناية" data-i18n-en="Thoughtfully made details">تفاصيل مصممة بعناية</span></div>
+    </footer>
+
+    <button class="assistant-reopen show" type="button" aria-label="فتح مساعد أزاليا" aria-expanded="false">✦</button>
+    <aside class="assistant" aria-label="مساعد تسوق أزاليا" aria-hidden="true">
+      <div class="assistant-head"><div><small data-i18n-ar="مساعد أزاليا" data-i18n-en="AZALEA SHOPPING GUIDE">مساعد أزاليا</small><strong data-i18n-ar="كيف يمكنني مساعدتك؟" data-i18n-en="How may I help you?">كيف يمكنني مساعدتك؟</strong></div><div><button class="assistant-minimize" type="button" aria-label="تصغير">−</button><button class="assistant-close" type="button" aria-label="إغلاق">×</button></div></div>
+      <div class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions text"><div class="assistant-message bot" data-i18n-ar="مرحباً بكِ. اسأليني عن القطع أو التخصيص أو كيفية استخدام الموقع." data-i18n-en="Welcome. Ask me about pieces, personalization or finding your way around the site.">مرحباً بكِ. اسأليني عن القطع أو التخصيص أو كيفية استخدام الموقع.</div></div>
+      <div class="assistant-options">
+        <button data-assistant="gift" data-i18n-ar="أبحث عن هدية" data-i18n-en="Find a gift">أبحث عن هدية</button><button data-assistant="wedding" data-i18n-ar="الزفاف والخطوبة" data-i18n-en="Weddings">الزفاف والخطوبة</button><button data-assistant="custom" data-i18n-ar="خيارات التخصيص" data-i18n-en="Personalization">خيارات التخصيص</button><button data-assistant="collections" data-i18n-ar="استعرض المجموعات" data-i18n-en="Browse collections">استعرض المجموعات</button><button data-assistant="order" data-i18n-ar="جهّز طلباً" data-i18n-en="Prepare a request">جهّز طلباً</button><button data-assistant="contact" data-i18n-ar="تواصلي معنا" data-i18n-en="Contact us">تواصلي معنا</button>
+      </div>
+      <form class="assistant-form" id="assistantForm">
+        <label class="sr-only" for="assistantInput" data-i18n-ar="اكتبي سؤالك" data-i18n-en="Type your question">اكتبي سؤالك</label>
+        <input id="assistantInput" name="question" type="text" maxlength="400" autocomplete="off" placeholder="اكتبي سؤالك هنا…" required>
+        <button type="submit" aria-label="إرسال السؤال"><span data-i18n-ar="إرسال" data-i18n-en="Send">إرسال</span><span aria-hidden="true"> ↵</span></button>
+      </form>
+    </aside>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="script.js?v=azalea-13"></script>
+</body>
+</html>

@@ -234,9 +234,9 @@ body.ribbons-paused .hero-gallery-track,body.ribbons-paused .instagram-track{ani
   main{padding-top:68px}
   .header-inner{grid-template-columns:42px minmax(0,1fr) auto;grid-template-rows:1fr;column-gap:8px;padding:0 12px}
   .brand{position:absolute;left:50%;top:50%;grid-column:auto;grid-row:auto;justify-self:auto;align-self:auto;width:60px;height:60px;transform:translate(-50%,-50%)}
-  .header-actions{grid-column:3;grid-row:1;gap:0;justify-self:end}
-  .header-actions .search-toggle{display:inline-grid;order:1}
-  .header-actions .icon-btn{width:35px;height:38px}
+  .header-actions{position:absolute;left:7px;right:auto;top:50%;width:calc(50vw - 47px);gap:3px;transform:translateY(-50%)}
+  .header-actions .icon-btn{flex:1 1 0;width:auto;height:40px;min-width:0}
+  .header-actions .search-toggle{display:inline-grid;order:0;flex:1.4 1 0}
   .header-actions .search-toggle{width:40px;height:40px}
   .desktop-nav{display:none}
   .header-search{display:none;position:fixed;z-index:82;inset:68px 12px auto;width:auto;max-width:none;padding-top:9px}
@@ -257,7 +257,6 @@ body.ribbons-paused .hero-gallery-track,body.ribbons-paused .instagram-track{ani
 @media(max-width:420px){
   .header-inner{padding-inline:7px;column-gap:4px}
   .header-actions .icon-btn{width:32px}
-  .header-actions .search-toggle{width:40px;height:40px}
   .brand{width:54px;height:54px}
   .search-result-type{font-size:8px}
   .site-search-result{grid-template-columns:65px minmax(0,1fr) 16px;gap:8px;padding:10px}

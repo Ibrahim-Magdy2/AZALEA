@@ -722,7 +722,6 @@ function galleryPage() {
 function contactPage() {
   return `<div class="page">${breadcrumb([t('الطلب والتواصل', 'Contact & orders')])}<section class="section">
     <div class="section-heading"><div><span class="eyebrow">${t('تواصل مباشر', 'A PERSONAL CONVERSATION')}</span><h1 class="section-title">${t('جهزي طلبك', 'Prepare your request')}</h1></div></div>
-    <p class="contact-call">${t('للاستفسارات والشكاوى، اتصلي بنا:', 'For inquiries and complaints, call us:')} <a href="tel:+${waNumber()}" dir="ltr">+20 10 6311 9142</a></p>
     <div class="order-layout"><form class="order-form" id="orderForm">
       <label class="field">${t('الاسم', 'Your name')}<input name="name" autocomplete="name" maxlength="80" required placeholder="${t('اسمك', 'Your name')}"></label>
       <label class="field">${t('رقم الهاتف', 'Phone number')}<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required placeholder="${t('رقم الهاتف', 'Phone number')}"></label>

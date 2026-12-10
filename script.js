@@ -277,8 +277,8 @@ function applyLocale() {
   $('.cart-toggle').attr('aria-label', t('فتح سلة التسوق', 'Open shopping cart'));
   $('.cart-close').attr('aria-label', t('إغلاق سلة التسوق', 'Close shopping cart'));
   $('.cart-head strong').text(t('سلة التسوق', 'Shopping cart'));
-  $('.cart-footer p').text(t('الإجمالي تقديري. التوفر والتغليف وأي أعمال خاصة غير مشمولة تُؤكَّد عبر واتساب.', 'The total is an estimate. Availability, packaging and any unlisted custom work are confirmed on WhatsApp.'));
-  $('.cart-whatsapp').text(t('إرسال السلة عبر واتساب', 'Send cart via WhatsApp'));
+  $('.cart-footer p').text(t('راجعي القطع المختارة ثم تابعي إلى نموذج الطلب لإضافة بيانات التواصل والتسليم.', 'Review your selected pieces, then continue to the order form to add contact and delivery details.'));
+  $('.cart-checkout').text(t('متابعة إلى نموذج الطلب', 'Continue to order form'));
   $('[data-i18n-ar][data-i18n-en]').each(function () {
     $(this).text(state.lang === 'ar' ? $(this).data('i18n-ar') : $(this).data('i18n-en'));
   });
@@ -725,15 +725,16 @@ function contactPage() {
     <div class="order-layout"><form class="order-form" id="orderForm">
       <label class="field">${t('الاسم', 'Your name')}<input name="name" autocomplete="name" maxlength="80" required placeholder="${t('اسمك', 'Your name')}"></label>
       <label class="field">${t('رقم الهاتف', 'Phone number')}<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required placeholder="${t('رقم الهاتف', 'Phone number')}"></label>
-      <label class="field full">${t('القطعة المختارة', 'Selected piece')}<select name="product" required><option value="">${t('اختاري قطعة', 'Choose a piece')}</option>${products.map(product => `<option value="${product.id}">${escapeHTML(localized(product.name))}</option>`).join('')}</select></label>
-      <label class="field">${t('الكمية', 'Quantity')}<input name="qty" type="number" min="1" max="99" value="1" required></label>
-      <label class="field option-check full"><input id="orderSpecialEmbroidery" name="specialEmbroidery" type="checkbox"> ${t('تطريز خاص', 'Special embroidery')} (+${formatPrice(AZALEA.specialEmbroideryFee)} ${t('للقطعة', 'per item')})</label>
+      <label class="field full" id="orderSingleProductField">${t('القطعة المختارة', 'Selected piece')}<select name="product" required><option value="">${t('اختاري قطعة', 'Choose a piece')}</option>${products.map(product => `<option value="${product.id}">${escapeHTML(localized(product.name))}</option>`).join('')}</select></label>
+      <label class="field" id="orderSingleQuantityField">${t('الكمية', 'Quantity')}<input name="qty" type="number" min="1" max="99" value="1" required></label>
+      <label class="field option-check full" data-order-special><input id="orderSpecialEmbroidery" name="specialEmbroidery" type="checkbox"> ${t('تطريز خاص', 'Special embroidery')} (+${formatPrice(AZALEA.specialEmbroideryFee)} ${t('للقطعة', 'per item')})</label>
+      <div class="field full order-cart-summary" id="orderCartSummary" hidden></div>
       <label class="field">${t('منطقة التسليم', 'Delivery area')}<input name="area" maxlength="100" required placeholder="${t('المدينة والمنطقة', 'City and area')}"></label>
       <label class="field full">${t('تفاصيل التخصيص', 'Personalization details')}<textarea name="details" maxlength="500" rows="4" placeholder="${t('الاسم أو الأحرف أو التاريخ أو فكرتك', 'Name, initials, date or your idea')}"></textarea></label>
       <label class="field full">${t('ملاحظات إضافية', 'Additional notes')}<textarea name="notes" maxlength="500" rows="3"></textarea></label>
       <button type="submit" class="btn btn-primary full">${t('مراجعة الرسالة في واتساب', 'Review message in WhatsApp')}</button>
     </form><aside class="order-note"><span class="eyebrow">${t('خطوة واضحة', 'A CLEAR NEXT STEP')}</span><h2>${t('رسالتك جاهزة للمراجعة', 'Your message, ready to review')}</h2>
-      <div class="order-price-summary"><p>${t('سعر القطعة', 'Unit price')}: <strong id="orderUnitPrice">—</strong></p><p>${t('التطريز الخاص', 'Special embroidery')}: <strong id="orderSpecialPrice">${t('لا', 'No')}</strong></p><p class="order-total">${t('الإجمالي التقديري', 'Estimated total')}: <strong id="orderTotal" aria-live="polite">—</strong></p></div>
+      <div class="order-price-summary"><p><span id="orderUnitLabel">${t('سعر القطعة', 'Unit price')}</span>: <strong id="orderUnitPrice">—</strong></p><p data-order-special-summary>${t('التطريز الخاص', 'Special embroidery')}: <strong id="orderSpecialPrice">${t('لا', 'No')}</strong></p><p class="order-total">${t('الإجمالي التقديري', 'Estimated total')}: <strong id="orderTotal" aria-live="polite">—</strong></p></div>
       <p>${t('بعد التحقق من الحقول، تُفتح رسالة واتساب بالتفاصيل والتقدير المعروض لتراجعيها بنفسك. الموقع لا يرسل الطلب ولا يحفظه؛ السعر النهائي والتوفر يُؤكَّدان مباشرة.', 'After validation, WhatsApp opens with your details and the displayed estimate for you to review. This site does not send or save the request; final price and availability are confirmed directly.')}</p>
       <p class="whatsapp-config-note">${t('ستُجهّز الرسالة للإرسال إلى رقم أزاليا:', 'Your message will be prepared for AZALEA at:')} <a href="https://wa.me/${waNumber()}" target="_blank" rel="noopener noreferrer" dir="ltr"><strong>+20 10 6311 9142</strong></a></p>
     </aside></div>
@@ -909,11 +910,12 @@ function renderCart() {
   $('.cart-count').text(count);
   if (!state.cart.length) {
     $('.cart-items').html(`<div class="cart-empty"><h3>${t('السلة فارغة', 'Your cart is empty')}</h3><p>${t('اختاري قطعة وأضيفيها هنا للتجهيز.', 'Choose a piece and add it here for preparation.')}</p></div>`);
-    $('.cart-whatsapp').prop('disabled', true);
+    $('.cart-checkout').prop('disabled', true);
     $('#cartTotal').text(formatPrice(0));
+    updateOrderSummary();
     return;
   }
-  $('.cart-whatsapp').prop('disabled', false);
+  $('.cart-checkout').prop('disabled', false);
   $('.cart-items').html(state.cart.map((item, index) => {
     const product = getProduct(item.id);
     if (!product) return '';
@@ -926,22 +928,33 @@ function renderCart() {
     return sum + (product ? productOrderTotal(product, item.qty, false) : 0);
   }, 0);
   $('#cartTotal').text(formatPrice(total));
+  updateOrderSummary();
 }
 
-function cartWhatsAppLines() {
-  const lines = [`*${AZALEA.name} — ${t('سلة طلب', 'Cart request')}*`];
-  let total = 0;
-  state.cart.forEach((item, index) => {
+function cartOrderItems() {
+  return state.cart.reduce((items, item) => {
     const product = getProduct(item.id);
-    if (!product) return;
+    if (!product) return items;
     const quantity = normalizedQuantity(item.qty);
-    const lineTotal = productOrderTotal(product, quantity, false);
-    total += lineTotal;
-    lines.push('', `${index + 1}. ${localized(product.name)} — ${t('الكمية', 'Quantity')}: ${quantity}`, `${t('سعر القطعة', 'Unit price')}: ${price(product)}`, `${t('الإجمالي', 'Subtotal')}: ${formatPrice(lineTotal)}`);
-    Object.entries(item.options || {}).forEach(([key, value]) => lines.push(`${key}: ${value}`));
-  });
-  lines.push('', `${t('الإجمالي التقديري', 'Estimated total')}: ${formatPrice(total)}`, t('يرجى تأكيد التوفر والتفاصيل النهائية. التغليف وأي أعمال خاصة غير مشمولة في الإجمالي.', 'Please confirm availability and final details. Packaging and unlisted custom work are not included in the estimate.'));
-  return lines;
+    items.push({
+      product,
+      quantity,
+      options: item.options || {},
+      total: productOrderTotal(product, quantity, false)
+    });
+    return items;
+  }, []);
+}
+
+function isCartCheckout() {
+  const hash = location.hash.replace(/^#/, '');
+  return new URLSearchParams(hash.split('?')[1] || '').get('source') === 'cart';
+}
+
+function continueToOrderForm() {
+  if (!cartOrderItems().length) return;
+  closeCart();
+  location.hash = '#/contact?source=cart';
 }
 
 function updateProductWhatsApp() {
@@ -1009,6 +1022,29 @@ function updateCustomSummary() {
 function updateOrderSummary() {
   const form = document.querySelector('#orderForm');
   if (!form) return;
+  const cartCheckout = isCartCheckout();
+  $('#orderSingleProductField').prop('hidden', cartCheckout).find('select').prop('disabled', cartCheckout);
+  $('#orderSingleQuantityField').prop('hidden', cartCheckout).find('input').prop('disabled', cartCheckout);
+  $('[data-order-special]').prop('hidden', cartCheckout).find('input').prop('disabled', cartCheckout);
+  $('[data-order-special-summary]').prop('hidden', cartCheckout);
+  $('#orderCartSummary').prop('hidden', !cartCheckout);
+
+  if (cartCheckout) {
+    const items = cartOrderItems();
+    const total = items.reduce((sum, item) => sum + item.total, 0);
+    $('#orderUnitLabel').text(t('عدد القطع', 'Items'));
+    $('#orderUnitPrice').text(items.length ? items.reduce((sum, item) => sum + item.quantity, 0) : '—');
+    $('#orderCartSummary').html(items.length
+      ? `<strong>${t('القطع المختارة من السلة', 'Selected cart items')}</strong>${items.map(item => {
+        const options = Object.entries(item.options).map(([key, value]) => `<small>${escapeHTML(key)}: ${escapeHTML(value)}</small>`).join('');
+        return `<div class="order-cart-item"><span>${escapeHTML(localized(item.product.name))} × ${item.quantity}</span><strong>${formatPrice(item.total)}</strong>${options}</div>`;
+      }).join('')}`
+      : `<p>${t('السلة فارغة. عودي إلى المجموعات لاختيار القطع.', 'Your cart is empty. Return to Collections to choose items.')}</p>`);
+    $('#orderTotal').text(items.length ? formatPrice(total) : '—');
+    return;
+  }
+
+  $('#orderUnitLabel').text(t('سعر القطعة', 'Unit price'));
   const product = getProduct(form.elements.product.value);
   const quantity = normalizedQuantity(form.elements.qty.value);
   const specialEmbroidery = $('#orderSpecialEmbroidery').is(':checked');
@@ -1091,27 +1127,48 @@ function submitOrderRequest() {
     areaField.setCustomValidity('');
     return;
   }
-  const product = getProduct(data.get('product'));
-  if (!product) {
+  const cartCheckout = isCartCheckout();
+  const items = cartCheckout ? cartOrderItems() : [];
+  if (cartCheckout && !items.length) {
+    showToast(t('السلة فارغة. اختاري قطعة قبل متابعة الطلب.', 'Your cart is empty. Choose a piece before continuing.'));
+    return;
+  }
+  const product = cartCheckout ? null : getProduct(data.get('product'));
+  if (!cartCheckout && !product) {
     form.elements.product.focus();
     return;
   }
-  const quantity = normalizedQuantity(data.get('qty'));
-  const specialEmbroidery = $('#orderSpecialEmbroidery').is(':checked');
+  const quantity = cartCheckout ? 0 : normalizedQuantity(data.get('qty'));
+  const specialEmbroidery = !cartCheckout && $('#orderSpecialEmbroidery').is(':checked');
   const lines = [
     `*${AZALEA.name} — ${t('طلب جديد للتأكيد', 'Order request for confirmation')}*`,
     `${t('الاسم', 'Name')}: ${data.get('name')}`,
-    `${t('الهاتف', 'Phone')}: ${data.get('phone')}`,
-    `${t('القطعة', 'Product')}: ${localized(product.name)}`,
-    `${t('الكمية', 'Quantity')}: ${quantity}`,
-    `${t('سعر القطعة', 'Unit price')}: ${price(product)}`,
-    ...(specialEmbroidery ? [`${t('التطريز الخاص', 'Special embroidery')}: ${formatPrice(AZALEA.specialEmbroideryFee)} × ${quantity}`] : []),
-    `${t('الإجمالي التقديري', 'Estimated total')}: ${formatPrice(productOrderTotal(product, quantity, specialEmbroidery))}`,
+    `${t('الهاتف', 'Phone')}: ${data.get('phone')}`
+  ];
+  if (cartCheckout) {
+    let total = 0;
+    lines.push('', `${t('القطع المختارة', 'Selected items')}:`);
+    items.forEach((item, index) => {
+      total += item.total;
+      lines.push(`${index + 1}. ${localized(item.product.name)}`, `${t('الكمية', 'Quantity')}: ${item.quantity}`, `${t('سعر القطعة', 'Unit price')}: ${price(item.product)}`, `${t('الإجمالي', 'Subtotal')}: ${formatPrice(item.total)}`);
+      Object.entries(item.options).forEach(([key, value]) => lines.push(`${key}: ${value}`));
+    });
+    lines.push(`${t('الإجمالي التقديري', 'Estimated total')}: ${formatPrice(total)}`);
+  } else {
+    lines.push(
+      `${t('القطعة', 'Product')}: ${localized(product.name)}`,
+      `${t('الكمية', 'Quantity')}: ${quantity}`,
+      `${t('سعر القطعة', 'Unit price')}: ${price(product)}`,
+      ...(specialEmbroidery ? [`${t('التطريز الخاص', 'Special embroidery')}: ${formatPrice(AZALEA.specialEmbroideryFee)} × ${quantity}`] : []),
+      `${t('الإجمالي التقديري', 'Estimated total')}: ${formatPrice(productOrderTotal(product, quantity, specialEmbroidery))}`
+    );
+  }
+  lines.push(
     `${t('منطقة التسليم', 'Delivery area')}: ${data.get('area')}`,
     `${t('تفاصيل التخصيص', 'Personalization')}: ${data.get('details') || '—'}`,
     `${t('ملاحظات', 'Notes')}: ${data.get('notes') || '—'}`,
     t('هذه رسالة لطلب التأكيد وليست طلباً محفوظاً على الموقع.', 'This is a request for confirmation, not an order stored on the website.')
-  ];
+  );
   openWhatsApp(lines);
 }
 
@@ -1187,10 +1244,10 @@ function bindDynamic() {
   $('#orderForm').off('input change', 'input, select, textarea').on('input change', 'input, select, textarea', updateOrderSummary);
   $('#customProduct').off('change').on('change', function () {
     updateCustomProductOptions();
-    updateOrderSummary();
     updateCustomSummary();
   });
   updateCustomProductOptions();
+  updateOrderSummary();
   $('#customForm').off('submit').on('submit', function (event) {
     event.preventDefault();
     submitCustomRequest();
@@ -1231,10 +1288,7 @@ $(document).on('click', '[data-cart-qty]', function () {
   state.cart[index].qty = Math.min(99, Math.max(1, (Number(state.cart[index].qty) || 1) + change));
   saveCart();
 });
-$('.cart-whatsapp').on('click', function () {
-  if (!state.cart.length) return;
-  openWhatsApp(cartWhatsAppLines());
-});
+$('.cart-checkout').on('click', continueToOrderForm);
 $('#siteSearchInput').on('input', function () {
   renderSiteSearch($(this).val());
 });

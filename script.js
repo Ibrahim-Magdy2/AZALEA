@@ -722,6 +722,7 @@ function galleryPage() {
 function contactPage() {
   return `<div class="page">${breadcrumb([t('الطلب والتواصل', 'Contact & orders')])}<section class="section">
     <div class="section-heading"><div><span class="eyebrow">${t('تواصل مباشر', 'A PERSONAL CONVERSATION')}</span><h1 class="section-title">${t('جهزي طلبك', 'Prepare your request')}</h1></div></div>
+    <p class="contact-call">${t('للاستفسارات والشكاوى، اتصلي بنا:', 'For inquiries and complaints, call us:')} <a href="tel:+${waNumber()}" dir="ltr">+20 10 6311 9142</a></p>
     <div class="order-layout"><form class="order-form" id="orderForm">
       <label class="field">${t('الاسم', 'Your name')}<input name="name" autocomplete="name" maxlength="80" required placeholder="${t('اسمك', 'Your name')}"></label>
       <label class="field">${t('رقم الهاتف', 'Phone number')}<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required placeholder="${t('رقم الهاتف', 'Phone number')}"></label>
@@ -735,8 +736,6 @@ function contactPage() {
       <button type="submit" class="btn btn-primary full">${t('مراجعة الرسالة في واتساب', 'Review message in WhatsApp')}</button>
     </form><aside class="order-note"><span class="eyebrow">${t('خطوة واضحة', 'A CLEAR NEXT STEP')}</span><h2>${t('رسالتك جاهزة للمراجعة', 'Your message, ready to review')}</h2>
       <div class="order-price-summary"><p><span id="orderUnitLabel">${t('سعر القطعة', 'Unit price')}</span>: <strong id="orderUnitPrice">—</strong></p><p data-order-special-summary>${t('التطريز الخاص', 'Special embroidery')}: <strong id="orderSpecialPrice">${t('لا', 'No')}</strong></p><p class="order-total">${t('الإجمالي التقديري', 'Estimated total')}: <strong id="orderTotal" aria-live="polite">—</strong></p></div>
-      <p>${t('بعد التحقق من الحقول، تُفتح رسالة واتساب بالتفاصيل والتقدير المعروض لتراجعيها بنفسك. الموقع لا يرسل الطلب ولا يحفظه؛ السعر النهائي والتوفر يُؤكَّدان مباشرة.', 'After validation, WhatsApp opens with your details and the displayed estimate for you to review. This site does not send or save the request; final price and availability are confirmed directly.')}</p>
-      <p class="whatsapp-config-note">${t('ستُجهّز الرسالة للإرسال إلى رقم أزاليا:', 'Your message will be prepared for AZALEA at:')} <a href="https://wa.me/${waNumber()}" target="_blank" rel="noopener noreferrer" dir="ltr"><strong>+20 10 6311 9142</strong></a></p>
     </aside></div>
   </section></div>`;
 }
